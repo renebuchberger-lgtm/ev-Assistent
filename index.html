@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EV-Assistent</title>
+<meta name="theme-color" content="#0a868b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="EV-Assistent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="backBtn" class="icon-btn" aria-label="Zurück" hidden>‹</button>
+  <h1 id="title">EV-Assistent</h1>
+  <span class="brand-mark" aria-hidden="true">EV</span>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="tabbar" aria-label="Hauptmenü">
+  <a href="#/" data-tab="home"><span class="ti">⌂</span><span>Übersicht</span></a>
+  <a href="#/klienten" data-tab="klienten"><span class="ti">☰</span><span>Klienten</span></a>
+  <a href="#/notiz" data-tab="notiz" class="tab-plus"><span class="ti">＋</span><span>Notiz</span></a>
+  <a href="#/fristen" data-tab="fristen"><span class="ti">◷</span><span>Fristen</span></a>
+  <a href="#/mehr" data-tab="mehr"><span class="ti">⋯</span><span>Mehr</span></a>
+</nav>
+<div id="sheet" class="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true"><div id="sheetBody"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
