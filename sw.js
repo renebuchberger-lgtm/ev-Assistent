@@ -1,5 +1,5 @@
 // Offline-Cache: App läuft nach dem ersten Aufruf ohne Internet.
-const CACHE = 'ev-assistent-v2';
+const CACHE = 'ev-assistent-v3';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'fonts/roboto-latin-400-normal.woff2', 'fonts/roboto-latin-500-normal.woff2', 'fonts/roboto-latin-700-normal.woff2', 'fonts/roboto-condensed-latin-700-normal.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {

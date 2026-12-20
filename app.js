@@ -717,7 +717,7 @@ function viewMore() {
     </div>
     <h2>Gefahrenzone</h2>
     <button class="btn danger" id="m_wipe">Alle Daten auf diesem Gerät löschen</button>
-    <p class="small muted" style="margin-top:16px">EV-Assistent · Version 1.0</p>`);
+    <p class="small muted" style="margin-top:16px">EV-Assistent · Version 1.1</p>`);
   $('#m_log').onclick = () => logForm(null, '');
   $('#m_calall').onclick = () => exportToCalendar(openTasks().filter(t => !t.calExported));
   $('#m_backup').onclick = async () => {
@@ -732,6 +732,17 @@ function viewMore() {
     try {
       const data = await readBackup(await f.text());
       if (!data || !Array.isArray(data.clients)) throw new Error('Keine gültige Sicherung');
+      if (data.evImport) {
+        // Ergänzende Übernahme: nur Klienten, deren Kennung noch nicht existiert
+        const neu = data.clients.filter(c => !S.clients.some(x => x.code === c.code));
+        const ids = new Set(neu.map(c => c.id));
+        const tasks = (data.tasks || []).filter(t => ids.has(t.clientId));
+        const skipped = data.clients.length - neu.length;
+        if (!confirm(`${neu.length} Klienten mit ${tasks.length} Fristen übernehmen?${skipped ? ` ${skipped} Kennung(en) gibt es schon, die bleiben unverändert.` : ''} Bestehende Daten bleiben erhalten.`)) return;
+        S.clients.push(...neu); S.tasks.push(...tasks);
+        S.log.push(...(data.log || []).filter(l => ids.has(l.clientId)));
+        save(); toast('Übernommen'); location.hash = '#/klienten'; render(); return;
+      }
       if (!confirm(`Sicherung mit ${data.clients.length} Klienten, ${data.tasks.length} Fristen und ${data.visits.length} Besuchsnotizen einspielen? Die Daten auf diesem Gerät werden ersetzt.`)) return;
       const def = DEFAULTS(); S = { ...def, ...data, settings: { ...def.settings, ...data.settings } }; save(); toast('Sicherung eingespielt'); location.hash = '#/';
     } catch (err) { alert('Einspielen fehlgeschlagen: ' + err.message); }
